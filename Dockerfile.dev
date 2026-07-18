@@ -1,0 +1,11 @@
+FROM node:lts-alpine
+
+WORKDIR '/app'
+
+COPY ./package.json ./
+
+RUN npm install
+
+COPY --exclude=node_modules/ ./ ./
+
+CMD ["npm", "run", "start"]
